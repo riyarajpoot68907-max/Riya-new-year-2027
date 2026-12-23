@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 Riya ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:'Arial',sans-serif;
+  background:linear-gradient(135deg,#16002e,#43004d,#10002b);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.container{
+  width:90%;
+  max-width:450px;
+  padding:35px 20px;
+  border:1px solid #ff80d5;
+  border-radius:25px;
+  background:rgba(255,255,255,0.08);
+  box-shadow:0 0 35px #e600ff55;
+  backdrop-filter:blur(12px);
+  z-index:2;
+}
+
+.heart{
+  font-size:55px;
+  animation:heartbeat 1s infinite;
+}
+
+h1{
+  font-size:35px;
+  margin:15px 0;
+  color:#ff8de5;
+  text-shadow:0 0 15px #ff00d4;
+}
+
+.name{
+  font-size:48px;
+  color:#fff;
+  text-shadow:0 0 15px #ff00d4,0 0 30px #ff00d4;
+  animation:glow 2s infinite alternate;
+}
+
+p{
+  font-size:16px;
+  line-height:1.7;
+  margin:15px 0;
+  color:#ffe3fa;
+}
+
+.year{
+  font-size:65px;
+  font-weight:bold;
+  color:#ffd700;
+  text-shadow:0 0 20px orange;
+  margin:15px 0;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 25px;
+  background:transparent;
+  border:2px solid #ff70dc;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff00d4;
+  transition:.3s;
+}
+
+button:active{
+  transform:scale(.9);
+  background:#ff00b7;
+}
+
+#message{
+  display:none;
+  margin-top:22px;
+  color:#ffd6f5;
+  font-size:16px;
+  line-height:1.8;
+  animation:fade 1s;
+}
+
+#countdown{
+  font-size:15px;
+  color:#ffe0f8;
+  margin-top:15px;
+}
+
+.floating{
+  position:absolute;
+  bottom:-30px;
+  animation:float 7s linear infinite;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(0);opacity:1}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes heartbeat{
+  50%{transform:scale(1.2)}
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff00d4}
+  to{text-shadow:0 0 30px #ff00d4,0 0 50px #ff80dc}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>Happy New Year</h1>
+
+  <div class="year">2027</div>
+
+  <p>A Special New Year Surprise For</p>
+
+  <div class="name">Riya</div>
+
+  <p>
+    May your life be filled with happiness,
+    success, beautiful memories and endless smiles.
+  </p>
+
+  <div id="countdown"></div>
+
+  <button onclick="showSurprise()">
+    🎁 Open Your Surprise
+  </button>
+
+  <div id="message">
+    ❤️ Dear Riya ❤️<br><br>
+    Tumhari life ka har din khushiyon se bhara ho.
+    Tumhare saare dreams pure hon aur tum hamesha
+    haste muskurate raho.<br><br>
+    You are a very special sister! 🥰<br><br>
+    Wishing You A Beautiful Year 2027! 🎉
+    <br><br>
+    Lots of Love ❤️
+  </div>
+
+</div>
+
+<script>
+// Countdown
+function updateCountdown(){
+  const target = new Date("January 1, 2027 00:00:00").getTime();
+  const now = new Date().getTime();
+  const diff = target-now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML =
+    "🎉 Happy New Year 2027! 🎉";
+    return;
+  }
+
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff/(1000*60*60))%24);
+  const mins=Math.floor((diff/(1000*60))%60);
+  const secs=Math.floor((diff/1000)%60);
+
+  document.getElementById("countdown").innerHTML =
+  `⏳ ${days} Days ${hours} Hours ${mins} Minutes ${secs} Seconds`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// Surprise
+function showSurprise(){
+  const msg=document.getElementById("message");
+  msg.style.display="block";
+  launchFireworks();
+}
+
+// Floating hearts
+const emojis=["❤️","💖","✨","🌸","💕","⭐"];
+
+function createFloating(){
+  const el=document.createElement("div");
+  el.className="floating";
+  el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+"%";
+  el.style.fontSize=(15+Math.random()*25)+"px";
+  el.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),9000);
+}
+
+setInterval(createFloating,350);
+
+// Fireworks
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+
+function launchFireworks(){
+  for(let i=0;i<5;i++){
+    const x=Math.random()*canvas.width;
+    const y=Math.random()*canvas.height*.6;
+    for(let j=0;j<45;j++){
+      const angle=Math.random()*Math.PI*2;
+      const speed=Math.random()*4+1;
+
+      particles.push({
+        x,y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:70,
+        color:`hsl(${Math.random()*360},100%,65%)`
+      });
+    }
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.025;
+    p.life--;
+
+    ctx.globalAlpha=Math.max(0,p.life/70);
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fill();
+
+    if(p.life<=0) particles.splice(i,1);
+  });
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+setInterval(launchFireworks,2500);
+launchFireworks();
+</script>
+
+</body>
+</html>
